@@ -1,5 +1,8 @@
 package com.eldoria.game.screens;
 
+
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -10,32 +13,35 @@ public class GameScreen implements Screen {
     private final MainGame game;
     private final ShapeRenderer shape;
     private final Player player;
+    private final OrthographicCamera camera;
+    private final FitViewport viewport;
 
     public GameScreen(MainGame game) {
         this.game = game;
         this.shape = new ShapeRenderer();
         this.player = new Player(100, 100);
+        this.camera = new OrthographicCamera();
+        this.viewport = new FitViewport(640, 360, camera);
     }
+@Override
+public void render(float delta) {
+    player.update(delta);
 
-    @Override
-    public void render(float delta) {
-        player.update(delta);
+    camera.position.set(player.x + 16, player.y + 16, 0);
+    camera.update();
 
-        ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
-        shape.begin(ShapeRenderer.ShapeType.Filled);
-        shape.setColor(0.2f, 0.8f, 0.4f, 1f);
-        shape.rect(player.x, player.y, 32, 32);
-        shape.end();
-    }
+    ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
+    viewport.apply();
+    shape.setProjectionMatrix(camera.combined);
 
-    @Override public void show() {}
-    @Override public void resize(int width, int height) {}
-    @Override public void pause() {}
-    @Override public void resume() {}
-    @Override public void hide() {}
+    shape.begin(ShapeRenderer.ShapeType.Filled);
+    shape.setColor(0.2f, 0.8f, 0.4f, 1f);
+    shape.rect(player.x, player.y, 32, 32);
+    shape.end();
+}
 
-    @Override
-    public void dispose() {
-        shape.dispose();
-    }
+@Override
+public void resize(int width, int height) {
+    viewport.update(width, height);
+}
 }
