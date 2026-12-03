@@ -4,22 +4,27 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.eldoria.game.MainGame;
+import com.eldoria.game.core.Player;
 
 public class GameScreen implements Screen {
     private final MainGame game;
     private final ShapeRenderer shape;
+    private final Player player;
 
     public GameScreen(MainGame game) {
         this.game = game;
         this.shape = new ShapeRenderer();
+        this.player = new Player(100, 100);
     }
 
     @Override
     public void render(float delta) {
+        player.update(delta);
+
         ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
         shape.begin(ShapeRenderer.ShapeType.Filled);
         shape.setColor(0.2f, 0.8f, 0.4f, 1f);
-        shape.rect(100, 100, 32, 32);
+        shape.rect(player.x, player.y, 32, 32);
         shape.end();
     }
 
