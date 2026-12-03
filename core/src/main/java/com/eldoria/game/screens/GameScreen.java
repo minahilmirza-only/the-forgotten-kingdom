@@ -1,11 +1,10 @@
 package com.eldoria.game.screens;
 
-
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.eldoria.game.MainGame;
 import com.eldoria.game.core.Player;
 
@@ -23,25 +22,47 @@ public class GameScreen implements Screen {
         this.camera = new OrthographicCamera();
         this.viewport = new FitViewport(640, 360, camera);
     }
-@Override
-public void render(float delta) {
-    player.update(delta);
 
-    camera.position.set(player.x + 16, player.y + 16, 0);
-    camera.update();
+    @Override
+    public void show() {
+    }
 
-    ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
-    viewport.apply();
-    shape.setProjectionMatrix(camera.combined);
+    @Override
+    public void render(float delta) {
+        player.update(delta);
 
-    shape.begin(ShapeRenderer.ShapeType.Filled);
-    shape.setColor(0.2f, 0.8f, 0.4f, 1f);
-    shape.rect(player.x, player.y, 32, 32);
-    shape.end();
-}
+        camera.position.set(player.x + 16, player.y + 16, 0);
+        camera.update();
 
-@Override
-public void resize(int width, int height) {
-    viewport.update(width, height);
-}
+        ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
+        viewport.apply();
+        shape.setProjectionMatrix(camera.combined);
+
+        shape.begin(ShapeRenderer.ShapeType.Filled);
+        shape.setColor(0.2f, 0.8f, 0.4f, 1f);
+        shape.rect(player.x, player.y, 32, 32);
+        shape.end();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height);
+    }
+
+    @Override
+    public void pause() {
+    }
+
+    @Override
+    public void resume() {
+    }
+
+    @Override
+    public void hide() {
+    }
+
+    @Override
+    public void dispose() {
+        shape.dispose();
+    }
 }
