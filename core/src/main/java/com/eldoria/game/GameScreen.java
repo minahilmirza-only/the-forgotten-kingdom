@@ -1,0 +1,36 @@
+package com.eldoria.game.screens;
+
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.eldoria.game.MainGame;
+
+public class GameScreen implements Screen {
+    private final MainGame game;
+    private final ShapeRenderer shape;
+
+    public GameScreen(MainGame game) {
+        this.game = game;
+        this.shape = new ShapeRenderer();
+    }
+
+    @Override
+    public void render(float delta) {
+        ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1f);
+        shape.begin(ShapeRenderer.ShapeType.Filled);
+        shape.setColor(0.2f, 0.8f, 0.4f, 1f);
+        shape.rect(100, 100, 32, 32);
+        shape.end();
+    }
+
+    @Override public void show() {}
+    @Override public void resize(int width, int height) {}
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
+
+    @Override
+    public void dispose() {
+        shape.dispose();
+    }
+}
